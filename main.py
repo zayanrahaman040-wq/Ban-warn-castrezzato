@@ -71,9 +71,9 @@ class BanModal(discord.ui.Modal, title="BAN - Cittadino"):
 
         forum = bot.get_channel(FORUM_CHANNEL_ID)
         if isinstance(forum, discord.ForumChannel):
-            # FIX: creo il thread vuoto, poi mando embed + bottone insieme
             thread = await forum.create_thread(name=f"BAN - {self.nome.value} - {self.giorni.value} giorni", content=f"BAN di {self.nome.value}")
-            await thread.send(embed=embed, view=RevocaBanView(self.nome.value))
+            await thread.send(embed=embed)
+            await thread.send(content="👇 **STAFF - PER REVOCARE QUESTO BAN CLICCA QUI SOTTO** 👇", view=RevocaBanView(self.nome.value))
         await interaction.followup.send(f"✅ Ban di **{self.nome.value}** pubblicato!", ephemeral=True)
 
 # --- MODAL WARN ---
