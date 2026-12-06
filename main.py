@@ -3,7 +3,6 @@ from discord.ext import commands
 import aiohttp
 import os
 
-# --- CONFIG RAILWAY ---
 TOKEN = os.getenv("DISCORD_TOKEN")
 FORUM_CHANNEL_ID = 1579086243042566204  # ╭🔨・ʙᴀɴ-ᴡᴀʀɴ
 GUILD_ID = 1561473688476327956
@@ -72,8 +71,9 @@ class BanModal(discord.ui.Modal, title="BAN - Cittadino"):
 
         forum = bot.get_channel(FORUM_CHANNEL_ID)
         if isinstance(forum, discord.ForumChannel):
-            thread = await forum.create_thread(name=f"BAN - {self.nome.value} - {self.giorni.value} giorni", content="Nuovo BAN", embed=embed)
-            await thread.send(content="Se il ban è stato un errore o è finito, clicca qui sotto per revocarlo:", view=RevocaBanView(self.nome.value))
+            # FIX: creo il thread vuoto, poi mando embed + bottone insieme
+            thread = await forum.create_thread(name=f"BAN - {self.nome.value} - {self.giorni.value} giorni", content=f"BAN di {self.nome.value}")
+            await thread.send(embed=embed, view=RevocaBanView(self.nome.value))
         await interaction.followup.send(f"✅ Ban di **{self.nome.value}** pubblicato!", ephemeral=True)
 
 # --- MODAL WARN ---
@@ -104,7 +104,8 @@ class WarnModal(discord.ui.Modal, title="WARN - Cittadino"):
 
         forum = bot.get_channel(FORUM_CHANNEL_ID)
         if isinstance(forum, discord.ForumChannel):
-            await forum.create_thread(name=f"WARN {self.numero.value} - {self.nome.value}", content="Nuovo WARN", embed=embed)
+            thread = await forum.create_thread(name=f"WARN {self.numero.value} - {self.nome.value}", content=f"WARN di {self.nome.value}")
+            await thread.send(embed=embed)
         await interaction.followup.send(f"✅ Warn di **{self.nome.value}** pubblicato!", ephemeral=True)
 
 # --- BOTTONI PANNELLO ---
