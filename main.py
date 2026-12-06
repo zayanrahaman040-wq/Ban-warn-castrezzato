@@ -71,9 +71,12 @@ class BanModal(discord.ui.Modal, title="BAN - Cittadino"):
 
         forum = bot.get_channel(FORUM_CHANNEL_ID)
         if isinstance(forum, discord.ForumChannel):
-            thread = await forum.create_thread(name=f"BAN - {self.nome.value} - {self.giorni.value} giorni", content=f"BAN di {self.nome.value}")
-            await thread.send(embed=embed)
-            await thread.send(content="👇 **STAFF - PER REVOCARE QUESTO BAN CLICCA QUI SOTTO** 👇", view=RevocaBanView(self.nome.value))
+            # FIX DEFINITIVO: embed + bottone nel messaggio iniziale del thread, in UNA sola chiamata
+            await forum.create_thread(
+                name=f"BAN - {self.nome.value} - {self.giorni.value} giorni",
+                embed=embed,
+                view=RevocaBanView(self.nome.value)
+            )
         await interaction.followup.send(f"✅ Ban di **{self.nome.value}** pubblicato!", ephemeral=True)
 
 # --- MODAL WARN ---
@@ -104,8 +107,10 @@ class WarnModal(discord.ui.Modal, title="WARN - Cittadino"):
 
         forum = bot.get_channel(FORUM_CHANNEL_ID)
         if isinstance(forum, discord.ForumChannel):
-            thread = await forum.create_thread(name=f"WARN {self.numero.value} - {self.nome.value}", content=f"WARN di {self.nome.value}")
-            await thread.send(embed=embed)
+            await forum.create_thread(
+                name=f"WARN {self.numero.value} - {self.nome.value}",
+                embed=embed
+            )
         await interaction.followup.send(f"✅ Warn di **{self.nome.value}** pubblicato!", ephemeral=True)
 
 # --- BOTTONI PANNELLO ---
